@@ -1,10 +1,3 @@
-/*
- * servo_motor.c
- *
- *  Created on: 28.12.2026
- *      Author: LIEDL_S
- */
-
 #include <stdio.h>
 #include "board.h"
 #include "peripherals.h"

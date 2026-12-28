@@ -10,10 +10,28 @@
  * Included files
  **********************************************************************************************************************/
 #include "fsl_common.h"
+#include "fsl_clock.h"
+#include "fsl_ftm.h"
 
 #if defined(__cplusplus)
 extern "C" {
 #endif /* __cplusplus */
+
+/***********************************************************************************************************************
+ * Definitions
+ **********************************************************************************************************************/
+/* Definitions for BOARD_InitPeripherals functional group */
+/* Definition of peripheral ID */
+#define FTM3_PERIPHERAL FTM3
+/* Definition of the clock source frequency */
+#define FTM3_CLOCK_SOURCE 60000000UL
+/* Definition of the clock source frequency */
+#define FTM3_TIMER_MODULO_VALUE 37499
+
+/***********************************************************************************************************************
+ * Global variables
+ **********************************************************************************************************************/
+extern const ftm_config_t FTM3_config;
 
 /***********************************************************************************************************************
  * Initialization functions

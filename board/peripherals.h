@@ -14,6 +14,8 @@
 #include "fsl_common.h"
 #include "fsl_dspi.h"
 #include "fsl_dspi_edma.h"
+#include "fsl_clock.h"
+#include "fsl_ftm.h"
 
 #if defined(__cplusplus)
 extern "C" {
@@ -54,6 +56,14 @@ extern "C" {
 #define SPI0_TX_DMAMUX_BASEADDR DMAMUX
 /* Used DMA device. */
 #define SPI0_TX_DMA_BASEADDR DMA0
+/* Definition of peripheral ID */
+#define FTM3_PERIPHERAL FTM3
+/* Definition of the clock source frequency */
+#define FTM3_CLOCK_SOURCE 60000000UL
+/* Definition of the clock source frequency */
+#define FTM3_TIMER_MODULO_VALUE 37499
+/* Definition of FTM3 channel/pair number 6 on Edge-aligned PWM */
+#define FTM3_FTM_SERVO_CHANNEL kFTM_Chnl_6
 
 /***********************************************************************************************************************
  * Global variables
@@ -64,6 +74,7 @@ extern edma_handle_t SPI0_RX_Handle;
 extern edma_handle_t SPI0_Intermediary_Handle;
 extern edma_handle_t SPI0_TX_Handle;
 extern dspi_master_edma_handle_t ws2812b_spi0_edma_handle;
+extern const ftm_config_t FTM3_config;
 
 /***********************************************************************************************************************
  * Callback functions

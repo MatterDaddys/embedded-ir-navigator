@@ -9,11 +9,67 @@
 /***********************************************************************************************************************
  * Included files
  **********************************************************************************************************************/
+#include "fsl_edma.h"
+#include "fsl_dmamux.h"
 #include "fsl_common.h"
+#include "fsl_dspi.h"
+#include "fsl_dspi_edma.h"
 
 #if defined(__cplusplus)
 extern "C" {
 #endif /* __cplusplus */
+
+/***********************************************************************************************************************
+ * Definitions
+ **********************************************************************************************************************/
+/* Definitions for BOARD_InitPeripherals functional group */
+/* Used DMA device. */
+#define DMA_DMA_BASEADDR DMA0
+/* Associated DMAMUX device that is used for muxing of requests. */
+#define DMA_DMAMUX_BASEADDR DMAMUX
+/* BOARD_InitPeripherals defines for SPI0 */
+/* Definition of peripheral ID */
+#define SPI0_PERIPHERAL SPI0
+/* Definition of the clock source */
+#define SPI0_CLOCK_SOURCE DSPI0_CLK_SRC
+/* Definition of the clock source frequency */
+#define SPI0_CLK_FREQ CLOCK_GetFreq(SPI0_CLOCK_SOURCE)
+/* SPI0 eDMA source request. */
+#define SPI0_RX_DMA_REQUEST kDmaRequestMux0SPI0Rx
+/* Selected eDMA channel number. */
+#define SPI0_RX_DMA_CHANNEL 5
+/* DMAMUX device that is used for muxing of the request. */
+#define SPI0_RX_DMAMUX_BASEADDR DMAMUX
+/* Used DMA device. */
+#define SPI0_RX_DMA_BASEADDR DMA0
+/* Selected eDMA channel number. */
+#define SPI0_INTERMEDIARY_DMA_CHANNEL 2
+/* Used DMA device. */
+#define SPI0_INTERMEDIARY_DMA_BASEADDR DMA0
+/* SPI0 eDMA source request. */
+#define SPI0_TX_DMA_REQUEST kDmaRequestMux0SPI0Tx
+/* Selected eDMA channel number. */
+#define SPI0_TX_DMA_CHANNEL 1
+/* DMAMUX device that is used for muxing of the request. */
+#define SPI0_TX_DMAMUX_BASEADDR DMAMUX
+/* Used DMA device. */
+#define SPI0_TX_DMA_BASEADDR DMA0
+
+/***********************************************************************************************************************
+ * Global variables
+ **********************************************************************************************************************/
+extern const edma_config_t DMA_config;
+extern const dspi_master_config_t SPI0_config;
+extern edma_handle_t SPI0_RX_Handle;
+extern edma_handle_t SPI0_Intermediary_Handle;
+extern edma_handle_t SPI0_TX_Handle;
+extern dspi_master_edma_handle_t ws2812b_spi0_edma_handle;
+
+/***********************************************************************************************************************
+ * Callback functions
+ **********************************************************************************************************************/
+/* DSPI eDMA callback function for the SPI0 component (init. function BOARD_InitPeripherals)*/
+extern void ws2812b_spi0_edma_handler(SPI_Type *, dspi_master_edma_handle_t *, status_t, void *);
 
 /***********************************************************************************************************************
  * Initialization functions

@@ -55,6 +55,52 @@ component:
  * BOARD_InitPeripherals functional group
  **********************************************************************************************************************/
 /***********************************************************************************************************************
+ * DMA initialization code
+ **********************************************************************************************************************/
+/* clang-format off */
+/* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
+instance:
+- name: 'DMA'
+- type: 'edma'
+- mode: 'basic'
+- custom_name_enabled: 'false'
+- type_id: 'edma_6d0dd4e17e2f179c7d42d98767129ede'
+- functional_group: 'BOARD_InitPeripherals'
+- peripheral: 'DMA'
+- config_sets:
+  - fsl_edma:
+    - common_settings:
+      - enableContinuousLinkMode: 'false'
+      - enableHaltOnError: 'true'
+      - enableRoundRobinArbitration: '$parent.ERCA.getEnumItemValue()'
+      - enableDebugMode: 'false'
+    - dma_table:
+      - 0: []
+      - 1: []
+      - 2: []
+    - edma_channels: []
+    - errInterruptConfig:
+      - enableErrInterrupt: 'false'
+      - errorInterrupt:
+        - IRQn: 'DMA_Error_IRQn'
+        - enable_interrrupt: 'enabled'
+        - enable_priority: 'false'
+        - priority: '0'
+        - enable_custom_name: 'false'
+ * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
+/* clang-format on */
+const edma_config_t DMA_config = {
+  .enableContinuousLinkMode = false,
+  .enableHaltOnError = true,
+  .enableRoundRobinArbitration = false,
+  .enableDebugMode = false
+};
+
+/* Empty initialization function (commented out)
+static void DMA_init(void) {
+} */
+
+/***********************************************************************************************************************
  * NVIC initialization code
  **********************************************************************************************************************/
 /* clang-format off */
@@ -79,11 +125,140 @@ static void NVIC_init(void) {
 } */
 
 /***********************************************************************************************************************
+ * SPI0 initialization code
+ **********************************************************************************************************************/
+/* clang-format off */
+/* TEXT BELOW IS USED AS SETTING FOR TOOLS *************************************
+instance:
+- name: 'SPI0'
+- type: 'dspi'
+- mode: 'edma'
+- custom_name_enabled: 'false'
+- type_id: 'dspi_305e5b03c593d065f61ded8061d15797'
+- functional_group: 'BOARD_InitPeripherals'
+- peripheral: 'SPI0'
+- config_sets:
+  - fsl_dspi:
+    - dspi_mode: 'kDSPI_Master'
+    - clockSource: 'BusInterfaceClock'
+    - clockSourceFreq: 'GetFreq'
+    - dspi_master_config:
+      - whichCtar: 'kDSPI_Ctar0'
+      - ctarConfig:
+        - baudRate: '3000000'
+        - bitsPerFrame: '8'
+        - cpol: 'kDSPI_ClockPolarityActiveHigh'
+        - cpha: 'kDSPI_ClockPhaseSecondEdge'
+        - direction: 'kDSPI_MsbFirst'
+        - pcsToSckDelayInNanoSec: '1000'
+        - lastSckToPcsDelayInNanoSec: '1000'
+        - betweenTransferDelayInNanoSec: '1000'
+      - whichPcs: 'PCS0_SS'
+      - pcsActiveHighOrLow: 'kDSPI_PcsActiveLow'
+      - enableContinuousSCK: 'true'
+      - enableRxFifoOverWrite: 'false'
+      - enableModifiedTimingFormat: 'false'
+      - samplePoint: 'kDSPI_SckToSin0Clock'
+  - edmaCfg:
+    - edma_channels:
+      - enable_rx_edma_channel: 'true'
+      - edma_rx_channel:
+        - uid: '1798558555460'
+        - eDMAn: '5'
+        - eDMA_source: 'kDmaRequestMux0SPI0Rx'
+        - enableTriggerPIT: 'false'
+        - init_channel_priority: 'false'
+        - edma_channel_Preemption:
+          - enableChannelPreemption: 'false'
+          - enablePreemptAbility: 'false'
+          - channelPriority: '0'
+        - enable_custom_name: 'false'
+      - enable_tx_edma_channel: 'true'
+      - edma_intermediary_channel:
+        - uid: '1798558555462'
+        - eDMAn: '2'
+        - enableTriggerPIT: 'false'
+        - init_channel_priority: 'false'
+        - edma_channel_Preemption:
+          - enableChannelPreemption: 'false'
+          - enablePreemptAbility: 'false'
+          - channelPriority: '0'
+        - enable_custom_name: 'false'
+      - edma_tx_channel:
+        - uid: '1798558555463'
+        - eDMAn: '1'
+        - eDMA_source: 'kDmaRequestMux0SPI0Tx'
+        - enableTriggerPIT: 'false'
+        - init_channel_priority: 'false'
+        - edma_channel_Preemption:
+          - enableChannelPreemption: 'false'
+          - enablePreemptAbility: 'false'
+          - channelPriority: '0'
+        - enable_custom_name: 'false'
+    - dspi_edma_handle:
+      - enable_custom_name: 'true'
+      - handle_custom_name: 'ws2812b_spi0_edma_handle'
+      - init_callback: 'true'
+      - callback_fcn: 'ws2812b_spi0_edma_handler'
+      - user_data: ''
+ * BE CAREFUL MODIFYING THIS COMMENT - IT IS YAML SETTINGS FOR TOOLS **********/
+/* clang-format on */
+const dspi_master_config_t SPI0_config = {
+  .whichCtar = kDSPI_Ctar0,
+  .ctarConfig = {
+    .baudRate = 3000000UL,
+    .bitsPerFrame = 8UL,
+    .cpol = kDSPI_ClockPolarityActiveHigh,
+    .cpha = kDSPI_ClockPhaseSecondEdge,
+    .direction = kDSPI_MsbFirst,
+    .pcsToSckDelayInNanoSec = 1000UL,
+    .lastSckToPcsDelayInNanoSec = 1000UL,
+    .betweenTransferDelayInNanoSec = 1000UL
+  },
+  .whichPcs = kDSPI_Pcs0,
+  .pcsActiveHighOrLow = kDSPI_PcsActiveLow,
+  .enableContinuousSCK = true,
+  .enableRxFifoOverWrite = false,
+  .enableModifiedTimingFormat = false,
+  .samplePoint = kDSPI_SckToSin0Clock
+};
+edma_handle_t SPI0_RX_Handle;
+edma_handle_t SPI0_Intermediary_Handle;
+edma_handle_t SPI0_TX_Handle;
+dspi_master_edma_handle_t ws2812b_spi0_edma_handle;
+
+static void SPI0_init(void) {
+  /* Initialization function */
+  DSPI_MasterInit(SPI0_PERIPHERAL, &SPI0_config, SPI0_CLK_FREQ);
+  /* Set the source kDmaRequestMux0SPI0Rx request in the DMAMUX */
+  DMAMUX_SetSource(SPI0_RX_DMAMUX_BASEADDR, SPI0_RX_DMA_CHANNEL, SPI0_RX_DMA_REQUEST);
+  /* Enable the channel 5 in the DMAMUX */
+  DMAMUX_EnableChannel(SPI0_RX_DMAMUX_BASEADDR, SPI0_RX_DMA_CHANNEL);
+  /* Set the source kDmaRequestMux0SPI0Tx request in the DMAMUX */
+  DMAMUX_SetSource(SPI0_TX_DMAMUX_BASEADDR, SPI0_TX_DMA_CHANNEL, SPI0_TX_DMA_REQUEST);
+  /* Enable the channel 1 in the DMAMUX */
+  DMAMUX_EnableChannel(SPI0_TX_DMAMUX_BASEADDR, SPI0_TX_DMA_CHANNEL);
+  /* Create the eDMA SPI0_RX_Handle handle */
+  EDMA_CreateHandle(&SPI0_RX_Handle, SPI0_RX_DMA_BASEADDR, SPI0_RX_DMA_CHANNEL);
+  /* Create the eDMA SPI0_Intermediary_Handle handle */
+  EDMA_CreateHandle(&SPI0_Intermediary_Handle, SPI0_INTERMEDIARY_DMA_BASEADDR, SPI0_INTERMEDIARY_DMA_CHANNEL);
+  /* Create the eDMA SPI0_TX_Handle handle */
+  EDMA_CreateHandle(&SPI0_TX_Handle, SPI0_TX_DMA_BASEADDR, SPI0_TX_DMA_CHANNEL);
+  /* Create the DSPI eDMA handle */
+  DSPI_MasterTransferCreateHandleEDMA(SPI0_PERIPHERAL, &ws2812b_spi0_edma_handle, ws2812b_spi0_edma_handler, NULL, &SPI0_RX_Handle, &SPI0_Intermediary_Handle, &SPI0_TX_Handle);
+}
+
+/***********************************************************************************************************************
  * Initialization functions
  **********************************************************************************************************************/
 void BOARD_InitPeripherals(void)
 {
+  /* Global initialization */
+  DMAMUX_Init(DMA_DMAMUX_BASEADDR);
+  EDMA_Init(DMA_DMA_BASEADDR, &DMA_config);
+
   /* Initialize components */
+  SPI0_init();
 }
 
 /***********************************************************************************************************************

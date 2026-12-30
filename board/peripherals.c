@@ -140,7 +140,7 @@ instance:
   - ftm_edge_aligned_mode:
     - ftm_edge_aligned_channels_config:
       - 0:
-        - channelId: ''
+        - channelId: 'FTM_Servo'
         - edge_aligned_mode: 'kFTM_EdgeAlignedPwm'
         - edge_aligned_pwm:
           - chnlNumber: 'kFTM_Chnl_6'

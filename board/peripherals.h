@@ -27,6 +27,8 @@ extern "C" {
 #define FTM3_CLOCK_SOURCE 60000000UL
 /* Definition of the clock source frequency */
 #define FTM3_TIMER_MODULO_VALUE 37499
+/* Definition of FTM3 channel/pair number 6 on Edge-aligned PWM */
+#define FTM3_FTM_SERVO_CHANNEL kFTM_Chnl_6
 
 /***********************************************************************************************************************
  * Global variables

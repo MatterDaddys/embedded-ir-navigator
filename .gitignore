@@ -2,3 +2,4 @@ Debug/*
 .settings/*
 .cproject
 /Debug/
+embedded-ir-navigator LinkServer Debug.launch
